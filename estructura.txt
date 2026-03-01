@@ -1,0 +1,69 @@
+argentina-academia/
+│
+├── index.html
+├── copa-argentina.html
+├── categorias.html
+├── envivo.html
+├── multimedia.html
+├── noticias.html
+├── patrocinadores.html
+├── contacto.html
+│
+├── css/
+│   └── estilo.css
+│
+├── js/
+│   └── main.js
+│
+├── images/
+│   │
+│   ├── carrusel/
+│   │   ├── torneo1.jpg          (1920x1080px - Torneo en acción)
+│   │   ├── campeones.jpg         (1920x1080px - Equipo celebrando)
+│   │   └── premios.jpg           (1920x1080px - Entrega de premios)
+│   │
+│   ├── equipos/
+│   │   ├── sub6.jpg             (400x300px - Foto del equipo Sub 6)
+│   │   ├── sub7.jpg             (400x300px - Foto del equipo Sub 7)
+│   │   ├── sub8.jpg             (400x300px - Foto del equipo Sub 8)
+│   │   ├── sub9.jpg             (400x300px - Foto del equipo Sub 9)
+│   │   ├── sub10.jpg            (400x300px - Foto del equipo Sub 10)
+│   │   ├── sub11.jpg            (400x300px - Foto del equipo Sub 11)
+│   │   ├── sub12.jpg            (400x300px - Foto del equipo Sub 12)
+│   │   ├── sub13.jpg            (400x300px - Foto del equipo Sub 13)
+│   │   ├── sub14.jpg            (400x300px - Foto del equipo Sub 14)
+│   │   ├── sub15.jpg            (400x300px - Foto del equipo Sub 15)
+│   │   ├── sub16.jpg            (400x300px - Foto del equipo Sub 16)
+│   │   └── sub17.jpg            (400x300px - Foto del equipo Sub 17)
+│   │
+│   ├── entrenadores/
+│   │   ├── entrenador1.jpg      (300x300px - Carlos Rodríguez - DT)
+│   │   ├── entrenador2.jpg      (300x300px - Martín González - Coordinador)
+│   │   ├── entrenador3.jpg      (300x300px - Pablo Díaz - Preparador Físico)
+│   │   └── entrenador4.jpg      (300x300px - Juan Pérez - Entrenador de Arqueros)
+│   │
+│   ├── patrocinadores/
+│   │   ├── logo1.png            (200x100px - Macron - fondo transparente)
+│   │   ├── logo2.png            (200x100px - Gatorade - fondo transparente)
+│   │   ├── logo3.png            (200x100px - Banco Provincia - fondo transparente)
+│   │   ├── logo4.png            (200x100px - Vittal - fondo transparente)
+│   │   ├── logo5.png            (200x100px - Autopistas - fondo transparente)
+│   │   └── logo6.png            (200x100px - Nike - fondo transparente)
+│   │
+│   ├── galeria/
+│   │   ├── partido1.jpg         (800x600px - Partido acción 1)
+│   │   ├── partido2.jpg         (800x600px - Partido acción 2)
+│   │   ├── partido3.jpg         (800x600px - Partido acción 3)
+│   │   ├── partido4.jpg         (800x600px - Partido acción 4)
+│   │   ├── entrenamiento1.jpg   (800x600px - Entrenamiento)
+│   │   ├── entrenamiento2.jpg   (800x600px - Ejercicios)
+│   │   ├── evento1.jpg          (800x600px - Día de la familia)
+│   │   └── evento2.jpg          (800x600px - Entrega de premios)
+│   │
+│   ├── escudo.png               (200x200px - Logo/escudo de la academia)
+│   │
+│   └── argentina-bg.jpg         (1200x800px - Imagen de fondo para sección información)
+│
+└── videos/ (opcional - para videos locales)
+    ├── presentacion.mp4
+    └── partido-destacado.mp4

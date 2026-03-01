@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copa Argentina - Academia de Fútbol</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Nuestro CSS -->
+    <link rel="stylesheet" href="css/estilo.css">
+    
+    <style>
+        /* Estilos adicionales para tablas y torneo */
+        .tabla-posiciones {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+        }
+        
+        .tabla-posiciones table {
+            margin-bottom: 0;
+        }
+        
+        .tabla-posiciones th {
+            background: var(--primary);
+            color: white;
+            font-weight: 500;
+            font-size: 0.85rem;
+            padding: 0.75rem;
+            border-bottom: none;
+        }
+        
+        .tabla-posiciones td {
+            padding: 0.75rem;
+            font-size: 0.9rem;
+            vertical-align: middle;
+            border-color: var(--gray-200);
+        }
+        
+        .equipo-destacado {
+            background: var(--accent-soft);
+            font-weight: 500;
+        }
+        
+        .goleador-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .goleador-numero {
+            width: 30px;
+            height: 30px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-right: 1rem;
+        }
+        
+        .goleador-info {
+            flex: 1;
+        }
+        
+        .goleador-info h5 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .goleador-info p {
+            font-size: 0.8rem;
+            margin-bottom: 0;
+            color: var(--gray-600);
+        }
+        
+        .goleador-goles {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .filtro-torneo {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filtro-torneo .btn {
+            padding: 0.4rem 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .filtro-torneo .btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .partido-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .partido-equipos {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .partido-equipo {
+            text-align: center;
+            min-width: 80px;
+        }
+        
+        .partido-equipo img {
+            width: 30px;
+            height: 30px;
+            margin-bottom: 0.25rem;
+        }
+        
+        .partido-equipo span {
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: block;
+        }
+        
+        .partido-resultado {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .partido-fecha {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+        }
+        
+        .partido-estado {
+            background: var(--gray-100);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            color: var(--gray-600);
+        }
+        
+        .breadcrumb {
+            background: none;
+            padding: 1rem 0;
+            margin-bottom: 0;
+        }
+        
+        .breadcrumb-item a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb-item.active {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar (misma que en index) -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/escudo.png" alt="Argentina Academia"> ARGENTINA <span>ACADEMY</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="copa-argentina.html">Copa Argentina</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categorias.html">Categorías</a></li>
+                    <li class="nav-item"><a class="nav-link" href="envivo.html">En Vivo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="multimedia.html">Multimedia</a></li>
+                    <li class="nav-item"><a class="nav-link" href="noticias.html">Noticias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="patrocinadores.html">Patrocinadores</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Espaciado por navbar fixed -->
+    <div style="height: 76px;"></div>
+
+    <!-- Breadcrumb -->
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Copa Argentina</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Título de página -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Copa Argentina</h2>
+                <div class="section-divider"></div>
+                <p>Torneo interno de categorías formativas · Temporada 2024</p>
+            </div>
+            
+            <!-- Filtros -->
+            <div class="filtro-torneo" data-aos="fade-up">
+                <button class="btn btn-outline-primary active">Sub 13</button>
+                <button class="btn btn-outline-primary">Sub 15</button>
+                <button class="btn btn-outline-primary">Sub 17</button>
+                <button class="btn btn-outline-primary">Todos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabla de posiciones y goleadores -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Tabla de posiciones -->
+                <div class="col-lg-8" data-aos="fade-right">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-trophy me-2" style="color: var(--secondary);"></i>
+                        <h5 style="margin: 0; font-size: 1.1rem;">Tabla de posiciones - Sub 13</h5>
+                    </div>
+                    <div class="tabla-posiciones">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Equipo</th>
+                                    <th>PJ</th>
+                                    <th>G</th>
+                                    <th>E</th>
+                                    <th>P</th>
+                                    <th>GF</th>
+                                    <th>GC</th>
+                                    <th>Pts</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="equipo-destacado">
+                                    <td><strong>1</strong></td>
+                                    <td><strong>Argentina Academy</strong></td>
+                                    <td>8</td>
+                                    <td>6</td>
+                                    <td>2</td>
+                                    <td>0</td>
+                                    <td>18</td>
+                                    <td>5</td>
+                                    <td><strong>20</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Club Rivadavia</td>
+                                    <td>8</td>
+                                    <td>5</td>
+                                    <td>1</td>
+                                    <td>2</td>
+                                    <td>14</td>
+                                    <td>8</td>
+                                    <td>16</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Deportivo Belgrano</td>
+                                    <td>8</td>
+                                    <td>4</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                    <td>12</td>
+                                    <td>9</td>
+                                    <td>14</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Sportivo Federal</td>
+                                    <td>8</td>
+                                    <td>3</td>
+                                    <td>3</td>
+                                    <td>2</td>
+                                    <td>10</td>
+                                    <td>8</td>
+                                    <td>12</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>Atlas Juniors</td>
+                                    <td>8</td>
+                                    <td>2</td>
+                                    <td>2</td>
+                                    <td>4</td>
+                                    <td>8</td>
+                                    <td>12</td>
+                                    <td>8</td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td>San Lorenzo de Almagro</td>
+                                    <td>8</td>
+                                    <td>1</td>
+                                    <td>2</td>
+                                    <td>5</td>
+                                    <td>6</td>
+                                    <td>15</td>
+                                    <td>5</td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td>Independiente FBC</td>
+                                    <td>8</td>
+                                    <td>0</td>
+                                    <td>2</td>
+                                    <td>6</td>
+                                    <td>4</td>
+                                    <td>15</td>
+                                    <td>2</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Tabla de goleadores -->
+                <div class="col-lg-4" data-aos="fade-left">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-futbol me-2" style="color: var(--secondary);"></i>
+                        <h5 style="margin: 0; font-size: 1.1rem;">Goleadores - Sub 13</h5>
+                    </div>
+                    <div class="tabla-posiciones">
+                        <div style="padding: 0.5rem;">
+                            <div class="goleador-card">
+                                <div class="goleador-numero">1</div>
+                                <div class="goleador-info">
+                                    <h5>Lucas Martínez</h5>
+                                    <p>Argentina Academy · 8 partidos</p>
+                                </div>
+                                <div class="goleador-goles">8</div>
+                            </div>
+                            <div class="goleador-card">
+                                <div class="goleador-numero">2</div>
+                                <div class="goleador-info">
+                                    <h5>Tomás Rodríguez</h5>
+                                    <p>Club Rivadavia · 7 partidos</p>
+                                </div>
+                                <div class="goleador-goles">6</div>
+                            </div>
+                            <div class="goleador-card">
+                                <div class="goleador-numero">3</div>
+                                <div class="goleador-info">
+                                    <h5>Facundo Pérez</h5>
+                                    <p>Deportivo Belgrano · 8 partidos</p>
+                                </div>
+                                <div class="goleador-goles">5</div>
+                            </div>
+                            <div class="goleador-card">
+                                <div class="goleador-numero">4</div>
+                                <div class="goleador-info">
+                                    <h5>Mateo Fernández</h5>
+                                    <p>Argentina Academy · 6 partidos</p>
+                                </div>
+                                <div class="goleador-goles">5</div>
+                            </div>
+                            <div class="goleador-card">
+                                <div class="goleador-numero">5</div>
+                                <div class="goleador-info">
+                                    <h5>Joaquín Silva</h5>
+                                    <p>Sportivo Federal · 8 partidos</p>
+                                </div>
+                                <div class="goleador-goles">4</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Próximos partidos -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h4 style="font-size: 1.25rem;">Próximos partidos</h4>
+                <div class="section-divider" style="width: 40px;"></div>
+            </div>
+            
+            <div class="row" data-aos="fade-up">
+                <div class="col-md-6">
+                    <div class="partido-card">
+                        <div class="partido-equipos">
+                            <div class="partido-equipo">
+                                <img src="images/escudo.png" alt="Argentina Academy">
+                                <span>Argentina Academy</span>
+                            </div>
+                            <div class="partido-resultado">vs</div>
+                            <div class="partido-equipo">
+                                <img src="images/patrocinadores/logo1.png" alt="Rivadavia" style="opacity: 0.5;">
+                                <span>Club Rivadavia</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="partido-fecha"><i class="far fa-calendar me-1"></i>15 Mar, 10:30</div>
+                            <div class="partido-estado">Predio Principal</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="partido-card">
+                        <div class="partido-equipos">
+                            <div class="partido-equipo">
+                                <img src="images/escudo.png" alt="Argentina Academy">
+                                <span>Argentina Academy</span>
+                            </div>
+                            <div class="partido-resultado">vs</div>
+                            <div class="partido-equipo">
+                                <img src="images/patrocinadores/logo2.png" alt="Belgrano" style="opacity: 0.5;">
+                                <span>Deportivo Belgrano</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="partido-fecha"><i class="far fa-calendar me-1"></i>22 Mar, 09:00</div>
+                            <div class="partido-estado">Sede Central</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="#" class="btn btn-outline-primary">Ver calendario completo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resultados recientes -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h4 style="font-size: 1.25rem;">Resultados recientes</h4>
+                <div class="section-divider" style="width: 40px;"></div>
+            </div>
+            
+            <div class="row g-3" data-aos="fade-up">
+                <div class="col-md-4">
+                    <div class="partido-card" style="flex-direction: column; align-items: start;">
+                        <div style="width: 100%; display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span class="partido-estado">Sub 13</span>
+                            <span class="partido-fecha">10 Mar 2024</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; width: 100%;">
+                            <span>Argentina Academy</span>
+                            <strong>3 - 1</strong>
+                            <span>Club Rivadavia</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="partido-card" style="flex-direction: column; align-items: start;">
+                        <div style="width: 100%; display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span class="partido-estado">Sub 15</span>
+                            <span class="partido-fecha">9 Mar 2024</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; width: 100%;">
+                            <span>Deportivo Belgrano</span>
+                            <strong>0 - 2</strong>
+                            <span>Argentina Academy</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="partido-card" style="flex-direction: column; align-items: start;">
+                        <div style="width: 100%; display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span class="partido-estado">Sub 17</span>
+                            <span class="partido-fecha">8 Mar 2024</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; width: 100%;">
+                            <span>Argentina Academy</span>
+                            <strong>2 - 2</strong>
+                            <span>Sportivo Federal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5>ARGENTINA ACADEMY</h5>
+                    <p>Formando jugadores con la pasión y el estilo del fútbol argentino desde 2010.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <h5>ENLACES</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="copa-argentina.html">Copa Argentina</a></li>
+                        <li><a href="categorias.html">Categorías</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>CATEGORÍAS</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Sub 6 - Sub 8 (Iniciación)</a></li>
+                        <li><a href="#">Sub 9 - Sub 12 (Formación)</a></li>
+                        <li><a href="#">Sub 13 - Sub 17 (Competencia)</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>CONTACTO</h5>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone me-2"></i>+54 11 4567-8900</li>
+                        <li><i class="fas fa-envelope me-2"></i>info@argentinaacademia.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Argentina Academia de Fútbol</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Flotante -->
+    <a href="https://wa.me/541145678900" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+</body>
+</html>

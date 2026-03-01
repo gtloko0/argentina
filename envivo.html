@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>En Vivo - Academia de Fútbol</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Nuestro CSS -->
+    <link rel="stylesheet" href="css/estilo.css">
+    
+    <style>
+        .vivo-principal {
+            background: var(--primary);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .vivo-header {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .vivo-badge {
+            background: #dc3545;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .vivo-badge i {
+            margin-right: 0.5rem;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+        
+        .vivo-info {
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        .vivo-container {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            background: #000;
+        }
+        
+        .vivo-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .transmision-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+            margin-bottom: 1.5rem;
+        }
+        
+        .transmision-card:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+        }
+        
+        .transmision-thumb {
+            height: 140px;
+            background: var(--gray-200);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .transmision-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .transmision-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1rem;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        
+        .transmision-card:hover .transmision-play {
+            opacity: 1;
+        }
+        
+        .transmision-info {
+            padding: 1rem;
+        }
+        
+        .transmision-info h5 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .transmision-info p {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+            margin-bottom: 0;
+        }
+        
+        .transmision-fecha {
+            font-size: 0.7rem;
+            color: var(--gray-500);
+            margin-top: 0.5rem;
+        }
+        
+        .programacion-item {
+            display: flex;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .programacion-item:last-child {
+            border-bottom: none;
+        }
+        
+        .programacion-hora {
+            min-width: 80px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .programacion-info h6 {
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .programacion-info p {
+            font-size: 0.8rem;
+            margin-bottom: 0;
+            color: var(--gray-600);
+        }
+        
+        .programacion-badge {
+            font-size: 0.7rem;
+            background: var(--gray-200);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/escudo.png" alt="Argentina Academia"> ARGENTINA <span>ACADEMY</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="copa-argentina.html">Copa Argentina</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categorias.html">Categorías</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="envivo.html">En Vivo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="multimedia.html">Multimedia</a></li>
+                    <li class="nav-item"><a class="nav-link" href="noticias.html">Noticias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="patrocinadores.html">Patrocinadores</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Espaciado -->
+    <div style="height: 76px;"></div>
+
+    <!-- Breadcrumb -->
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">En Vivo</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Título -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Transmisiones</h2>
+                <div class="section-divider"></div>
+                <p>Partidos en vivo y contenido exclusivo</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transmisión actual -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="vivo-principal" data-aos="fade-up">
+                <div class="vivo-header">
+                    <div>
+                        <span class="vivo-badge"><i class="fas fa-circle"></i> EN VIVO AHORA</span>
+                        <span class="vivo-info ms-3">Sub 15 vs Club Rivadavia</span>
+                    </div>
+                    <div class="vivo-info">
+                        <i class="fas fa-eye me-1"></i> 234 viendo
+                    </div>
+                </div>
+                <div class="vivo-container">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" 
+                            title="Transmisión en vivo" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Próximas transmisiones -->
+                <div class="col-lg-4" data-aos="fade-right">
+                    <div class="vivo-card" style="padding: 1.25rem;">
+                        <h5 style="font-size: 1rem; margin-bottom: 1rem;">Próximas transmisiones</h5>
+                        
+                        <div class="programacion-item">
+                            <div class="programacion-hora">15/03</div>
+                            <div class="programacion-info">
+                                <h6>Sub 13 vs Deportivo Belgrano <span class="programacion-badge">Torneo</span></h6>
+                                <p>10:30 hs · Predio Principal</p>
+                            </div>
+                        </div>
+                        
+                        <div class="programacion-item">
+                            <div class="programacion-hora">18/03</div>
+                            <div class="programacion-info">
+                                <h6>Sub 17 vs Sportivo Federal <span class="programacion-badge">Amistoso</span></h6>
+                                <p>16:00 hs · Estadio Municipal</p>
+                            </div>
+                        </div>
+                        
+                        <div class="programacion-item">
+                            <div class="programacion-hora">22/03</div>
+                            <div class="programacion-info">
+                                <h6>Sub 11 vs Atlas Juniors <span class="programacion-badge">Torneo</span></h6>
+                                <p>09:00 hs · Sede Central</p>
+                            </div>
+                        </div>
+                        
+                        <div class="programacion-item">
+                            <div class="programacion-hora">25/03</div>
+                            <div class="programacion-info">
+                                <h6>Final Copa Argentina <span class="programacion-badge">Especial</span></h6>
+                                <p>11:00 hs · Estadio</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Últimas transmisiones -->
+                <div class="col-lg-8" data-aos="fade-left">
+                    <h5 style="font-size: 1rem; margin-bottom: 1rem;">Últimas transmisiones</h5>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="transmision-card">
+                                <div class="transmision-thumb">
+                                    <img src="images/galeria/partido1.jpg" alt="Partido">
+                                    <div class="transmision-play">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                </div>
+                                <div class="transmision-info">
+                                    <h5>Sub 13 vs Club Rivadavia</h5>
+                                    <p>Copa Argentina - Fecha 5</p>
+                                    <div class="transmision-fecha">
+                                        <i class="far fa-calendar me-1"></i> 10 Mar 2024 · 2.1k vistas
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="transmision-card">
+                                <div class="transmision-thumb">
+                                    <img src="images/galeria/partido2.jpg" alt="Partido">
+                                    <div class="transmision-play">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                </div>
+                                <div class="transmision-info">
+                                    <h5>Sub 15 vs Deportivo Belgrano</h5>
+                                    <p>Torneo Apertura - Semifinal</p>
+                                    <div class="transmision-fecha">
+                                        <i class="far fa-calendar me-1"></i> 5 Mar 2024 · 3.4k vistas
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="transmision-card">
+                                <div class="transmision-thumb">
+                                    <img src="images/galeria/partido3.jpg" alt="Partido">
+                                    <div class="transmision-play">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                </div>
+                                <div class="transmision-info">
+                                    <h5>Sub 17 vs Sportivo Federal</h5>
+                                    <p>Amistoso internacional</p>
+                                    <div class="transmision-fecha">
+                                        <i class="far fa-calendar me-1"></i> 28 Feb 2024 · 1.8k vistas
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="transmision-card">
+                                <div class="transmision-thumb">
+                                    <img src="images/galeria/partido1.jpg" alt="Partido">
+                                    <div class="transmision-play">
+                                        <i class="fas fa-play"></i>
+                                    </div>
+                                </div>
+                                <div class="transmision-info">
+                                    <h5>Entrevista: Jugadores destacados</h5>
+                                    <p>Programa especial</p>
+                                    <div class="transmision-fecha">
+                                        <i class="far fa-calendar me-1"></i> 25 Feb 2024 · 956 vistas
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <a href="#" class="btn btn-outline-primary btn-sm">Ver todas las transmisiones</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5>ARGENTINA ACADEMY</h5>
+                    <p>Formando jugadores con la pasión y el estilo del fútbol argentino desde 2010.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <h5>ENLACES</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="envivo.html">En Vivo</a></li>
+                        <li><a href="multimedia.html">Multimedia</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>CONTACTO</h5>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone me-2"></i>+54 11 4567-8900</li>
+                        <li><i class="fas fa-envelope me-2"></i>info@argentinaacademia.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Argentina Academia de Fútbol</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Flotante -->
+    <a href="https://wa.me/541145678900" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+</body>
+</html>

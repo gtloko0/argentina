@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Academia de Fútbol</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Nuestro CSS -->
+    <link rel="stylesheet" href="css/estilo.css">
+    
+    <style>
+        .contacto-grid {
+            display: flex;
+            gap: 2rem;
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .contacto-info-panel {
+            width: 35%;
+            background: var(--primary);
+            color: white;
+            padding: 2rem;
+        }
+        
+        .contacto-info-panel h4 {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contacto-info-item {
+            display: flex;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contacto-info-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1rem;
+        }
+        
+        .contacto-info-text {
+            flex: 1;
+        }
+        
+        .contacto-info-text h6 {
+            color: white;
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+            opacity: 0.8;
+        }
+        
+        .contacto-info-text p {
+            color: white;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+        
+        .contacto-form-panel {
+            width: 65%;
+            padding: 2rem;
+        }
+        
+        .form-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .form-control, .form-select {
+            font-size: 0.9rem;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--gray-200);
+            border-radius: 6px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 0.2rem rgba(106,176,230,0.1);
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid var(--gray-200);
+            padding: 1rem 0;
+        }
+        
+        .faq-item h6 {
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+        }
+        
+        .faq-item p {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            margin-bottom: 0;
+        }
+        
+        .faq-item i {
+            color: var(--secondary);
+            width: 20px;
+        }
+        
+        .mapa-full {
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            overflow: hidden;
+            height: 300px;
+        }
+        
+        .horario-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed var(--gray-200);
+        }
+        
+        .horario-dia {
+            font-weight: 500;
+            color: var(--primary);
+        }
+        
+        .horario-hora {
+            color: var(--gray-600);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/escudo.png" alt="Argentina Academia"> ARGENTINA <span>ACADEMY</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="copa-argentina.html">Copa Argentina</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categorias.html">Categorías</a></li>
+                    <li class="nav-item"><a class="nav-link" href="envivo.html">En Vivo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="multimedia.html">Multimedia</a></li>
+                    <li class="nav-item"><a class="nav-link" href="noticias.html">Noticias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="patrocinadores.html">Patrocinadores</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Espaciado -->
+    <div style="height: 76px;"></div>
+
+    <!-- Breadcrumb -->
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Contacto</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Título -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Contacto</h2>
+                <div class="section-divider"></div>
+                <p>Comunicate con nosotros</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto grid -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="contacto-grid" data-aos="fade-up">
+                <!-- Panel izquierdo - Info -->
+                <div class="contacto-info-panel">
+                    <h4>Información de contacto</h4>
+                    
+                    <div class="contacto-info-item">
+                        <div class="contacto-info-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contacto-info-text">
+                            <h6>DIRECCIÓN</h6>
+                            <p>Av. Libertador 1234<br>Belgrano, CABA</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contacto-info-item">
+                        <div class="contacto-info-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contacto-info-text">
+                            <h6>TELÉFONO</h6>
+                            <p>+54 11 4567-8900</p>
+                            <p style="font-size: 0.8rem; opacity: 0.8;">Lun a Vie 9:00 - 20:00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contacto-info-item">
+                        <div class="contacto-info-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contacto-info-text">
+                            <h6>EMAIL</h6>
+                            <p>info@argentinaacademia.com</p>
+                            <p>admisiones@argentinaacademia.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contacto-info-item">
+                        <div class="contacto-info-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contacto-info-text">
+                            <h6>HORARIOS</h6>
+                            <p>Administración: 9:00 - 20:00</p>
+                            <p>Entrenamientos: 17:00 - 21:00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links mt-4" style="justify-content: flex-start;">
+                        <a href="#" style="background: rgba(255,255,255,0.1);"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="background: rgba(255,255,255,0.1);"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="background: rgba(255,255,255,0.1);"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="background: rgba(255,255,255,0.1);"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Panel derecho - Formulario -->
+                <div class="contacto-form-panel">
+                    <h4 style="font-size: 1.1rem; margin-bottom: 1.5rem;">Enviar mensaje</h4>
+                    
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nombre completo</label>
+                                <input type="text" class="form-control" placeholder="Tu nombre">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" placeholder="tumail@ejemplo.com">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Teléfono</label>
+                                <input type="text" class="form-control" placeholder="+54 11 1234-5678">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Asunto</label>
+                                <select class="form-select">
+                                    <option selected>Seleccionar...</option>
+                                    <option>Información general</option>
+                                    <option>Inscripciones</option>
+                                    <option>Patrocinios</option>
+                                    <option>Prensa</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Mensaje</label>
+                                <textarea class="form-control" rows="4" placeholder="Escribe tu mensaje..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mapa -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h4 style="font-size: 1.1rem;">Cómo llegar</h4>
+                <div class="section-divider" style="width: 40px;"></div>
+            </div>
+            
+            <div class="mapa-full" data-aos="fade-up">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3286.045678945678!2d-58.45678901234567!3d-34.5678901234567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzTCsDM0JzA0LjQiUyA1OMKwMjcnMjQuNCJX!5e0!3m2!1ses!2sar!4v1234567890123" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h4 style="font-size: 1.1rem;">Preguntas frecuentes</h4>
+                <div class="section-divider" style="width: 40px;"></div>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="faq-item" data-aos="fade-up">
+                        <h6><i class="fas fa-question-circle me-2"></i> ¿Cómo inscribo a mi hijo en la academia?</h6>
+                        <p>Las inscripciones se realizan de forma presencial en nuestra sede, de lunes a viernes de 9 a 20 hs. También podés completar el formulario de contacto y te enviaremos la información por email.</p>
+                    </div>
+                    
+                    <div class="faq-item" data-aos="fade-up">
+                        <h6><i class="fas fa-question-circle me-2"></i> ¿Cuáles son los requisitos para ingresar?</h6>
+                        <p>Solo necesitas tener la edad correspondiente a la categoría y presentar certificado médico de aptitud física. No se requiere experiencia previa en categorías de iniciación.</p>
+                    </div>
+                    
+                    <div class="faq-item" data-aos="fade-up">
+                        <h6><i class="fas fa-question-circle me-2"></i> ¿Realizan pruebas de jugadores?</h6>
+                        <p>Sí, realizamos pruebas dos veces al año para las categorías competitivas (Sub 13 a Sub 17). Las fechas se publican en la sección de Noticias.</p>
+                    </div>
+                    
+                    <div class="faq-item" data-aos="fade-up">
+                        <h6><i class="fas fa-question-circle me-2"></i> ¿Ofrecen becas deportivas?</h6>
+                        <p>Contamos con un programa de becas para jugadores destacados. Podés solicitar información en administración.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5>ARGENTINA ACADEMY</h5>
+                    <p>Formando jugadores con la pasión y el estilo del fútbol argentino desde 2010.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <h5>ENLACES</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="categorias.html">Categorías</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>HORARIOS</h5>
+                    <ul class="footer-links">
+                        <li>Lun a Vie: 9:00 - 20:00</li>
+                        <li>Sábados: 9:00 - 13:00</li>
+                        <li>Entrenamientos: 17:00 - 21:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Argentina Academia de Fútbol</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Flotante -->
+    <a href="https://wa.me/541145678900" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+    </script>
+</body>
+</html>

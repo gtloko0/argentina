@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multimedia - Academia de Fútbol</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Lightbox CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css" rel="stylesheet">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Nuestro CSS -->
+    <link rel="stylesheet" href="css/estilo.css">
+    
+    <style>
+        .album-header {
+            margin-bottom: 2rem;
+        }
+        
+        .album-titulo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .album-titulo h4 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        
+        .galeria-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--gray-200);
+            cursor: pointer;
+        }
+        
+        .galeria-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: all 0.3s;
+        }
+        
+        .galeria-item:hover img {
+            transform: scale(1.02);
+        }
+        
+        .galeria-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(10,43,74,0.9), transparent);
+            padding: 1rem;
+            color: white;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        
+        .galeria-item:hover .galeria-overlay {
+            opacity: 1;
+        }
+        
+        .galeria-overlay h6 {
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+        }
+        
+        .galeria-overlay p {
+            font-size: 0.7rem;
+            margin-bottom: 0;
+            opacity: 0.8;
+        }
+        
+        .video-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .video-card:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+        }
+        
+        .video-thumb {
+            position: relative;
+            height: 160px;
+            overflow: hidden;
+        }
+        
+        .video-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .video-card:hover .video-play {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .video-info {
+            padding: 1rem;
+        }
+        
+        .video-info h6 {
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .video-info p {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+            margin-bottom: 0;
+        }
+        
+        .video-stats {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            font-size: 0.7rem;
+            color: var(--gray-500);
+        }
+        
+        .categoria-filtro {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .categoria-filtro .btn {
+            padding: 0.4rem 1rem;
+            font-size: 0.85rem;
+        }
+        
+        .categoria-filtro .btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/escudo.png" alt="Argentina Academia"> ARGENTINA <span>ACADEMY</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="copa-argentina.html">Copa Argentina</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categorias.html">Categorías</a></li>
+                    <li class="nav-item"><a class="nav-link" href="envivo.html">En Vivo</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="multimedia.html">Multimedia</a></li>
+                    <li class="nav-item"><a class="nav-link" href="noticias.html">Noticias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="patrocinadores.html">Patrocinadores</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Espaciado -->
+    <div style="height: 76px;"></div>
+
+    <!-- Breadcrumb -->
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Multimedia</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Título -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Multimedia</h2>
+                <div class="section-divider"></div>
+                <p>Fotos y videos de partidos, entrenamientos y eventos</p>
+            </div>
+            
+            <!-- Filtros -->
+            <div class="categoria-filtro" data-aos="fade-up">
+                <button class="btn btn-outline-primary active">Todo</button>
+                <button class="btn btn-outline-primary">Fotos</button>
+                <button class="btn btn-outline-primary">Videos</button>
+                <button class="btn btn-outline-primary">Partidos</button>
+                <button class="btn btn-outline-primary">Entrenamientos</button>
+                <button class="btn btn-outline-primary">Eventos</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Álbum destacado -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="album-titulo">
+                <h4>📸 Álbum destacado: Final Copa Argentina</h4>
+                <a href="#" class="btn btn-outline-primary btn-sm">Ver álbum completo</a>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-4 col-6">
+                    <a href="images/galeria/partido1.jpg" data-lightbox="destacado" data-title="Final Copa Argentina - Sub 15" class="galeria-item">
+                        <img src="images/galeria/partido1.jpg" alt="Final Copa Argentina">
+                        <div class="galeria-overlay">
+                            <h6>Final Copa Argentina</h6>
+                            <p>Sub 15 campeones</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6">
+                    <a href="images/galeria/partido2.jpg" data-lightbox="destacado" data-title="Celebración del equipo" class="galeria-item">
+                        <img src="images/galeria/partido2.jpg" alt="Celebración">
+                        <div class="galeria-overlay">
+                            <h6>Celebración</h6>
+                            <p>Equipo campeón</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6">
+                    <a href="images/galeria/partido3.jpg" data-lightbox="destacado" data-title="Entrega de medallas" class="galeria-item">
+                        <img src="images/galeria/partido3.jpg" alt="Entrega de medallas">
+                        <div class="galeria-overlay">
+                            <h6>Entrega de medallas</h6>
+                            <p>Reconocimiento</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-4 col-6">
+                    <a href="images/galeria/partido1.jpg" data-lightbox="destacado" data-title="Equipo completo" class="galeria-item">
+                        <img src="images/galeria/partido1.jpg" alt="Equipo completo">
+                        <div class="galeria-overlay">
+                            <h6>Foto del equipo</h6>
+                            <p>Sub 15 campeón</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería de fotos -->
+    <section class="section">
+        <div class="container">
+            <div class="album-titulo">
+                <h4>📷 Últimas fotos</h4>
+                <a href="#" class="btn btn-outline-primary btn-sm">Ver todas</a>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-2 col-md-3 col-4">
+                    <a href="images/galeria/partido1.jpg" data-lightbox="fotos" data-title="Entrenamiento Sub 13" class="galeria-item">
+                        <img src="images/galeria/partido1.jpg" alt="Entrenamiento">
+                        <div class="galeria-overlay">
+                            <p>Entrenamiento</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-2 col-md-3 col-4">
+                    <a href="images/galeria/partido2.jpg" data-lightbox="fotos" data-title="Partido Sub 15" class="galeria-item">
+                        <img src="images/galeria/partido2.jpg" alt="Partido">
+                        <div class="galeria-overlay">
+                            <p>Partido</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-2 col-md-3 col-4">
+                    <a href="images/galeria/partido3.jpg" data-lightbox="fotos" data-title="Día de la Familia" class="galeria-item">
+                        <img src="images/galeria/partido3.jpg" alt="Evento">
+                        <div class="galeria-overlay">
+                            <p>Evento familiar</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-2 col-md-3 col-4">
+                    <a href="images/galeria/partido1.jpg" data-lightbox="fotos" data-title="Entrevista" class="galeria-item">
+                        <img src="images/galeria/partido1.jpg" alt="Entrevista">
+                        <div class="galeria-overlay">
+                            <p>Entrevista</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-2 col-md-3 col-4">
+                    <a href="images/galeria/partido2.jpg" data-lightbox="fotos" data-title="Viaje" class="galeria-item">
+                        <img src="images/galeria/partido2.jpg" alt="Viaje">
+                        <div class="galeria-overlay">
+                            <p>Viaje</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-2 col-md-3 col-4">
+                    <a href="images/galeria/partido3.jpg" data-lightbox="fotos" data-title="Presentación" class="galeria-item">
+                        <img src="images/galeria/partido3.jpg" alt="Presentación">
+                        <div class="galeria-overlay">
+                            <p>Presentación</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos -->
+    <section class="section bg-light">
+        <div class="container">
+            <div class="album-titulo">
+                <h4>🎥 Últimos videos</h4>
+                <a href="#" class="btn btn-outline-primary btn-sm">Ver todos</a>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-4">
+                    <div class="video-card">
+                        <div class="video-thumb">
+                            <img src="images/galeria/partido1.jpg" alt="Video">
+                            <div class="video-play">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h6>Resumen: Sub 13 vs Rivadavia</h6>
+                            <p>Goles y mejores jugadas</p>
+                            <div class="video-stats">
+                                <span><i class="far fa-eye"></i> 2.3k</span>
+                                <span><i class="far fa-clock"></i> 5:23</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <div class="video-card">
+                        <div class="video-thumb">
+                            <img src="images/galeria/partido2.jpg" alt="Video">
+                            <div class="video-play">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h6>Entrevista: Jugador destacado</h6>
+                            <p>Mateo Rodríguez</p>
+                            <div class="video-stats">
+                                <span><i class="far fa-eye"></i> 1.8k</span>
+                                <span><i class="far fa-clock"></i> 12:45</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <div class="video-card">
+                        <div class="video-thumb">
+                            <img src="images/galeria/partido3.jpg" alt="Video">
+                            <div class="video-play">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h6>Entrenamiento: Técnica individual</h6>
+                            <p>Ejercicios y fundamentos</p>
+                            <div class="video-stats">
+                                <span><i class="far fa-eye"></i> 3.1k</span>
+                                <span><i class="far fa-clock"></i> 8:17</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <div class="video-card">
+                        <div class="video-thumb">
+                            <img src="images/galeria/partido1.jpg" alt="Video">
+                            <div class="video-play">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h6>Día de la Familia 2024</h6>
+                            <p>Evento completo</p>
+                            <div class="video-stats">
+                                <span><i class="far fa-eye"></i> 4.2k</span>
+                                <span><i class="far fa-clock"></i> 15:30</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5>ARGENTINA ACADEMY</h5>
+                    <p>Formando jugadores con la pasión y el estilo del fútbol argentino desde 2010.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <h5>ENLACES</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="multimedia.html">Multimedia</a></li>
+                        <li><a href="noticias.html">Noticias</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>CONTACTO</h5>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone me-2"></i>+54 11 4567-8900</li>
+                        <li><i class="fas fa-envelope me-2"></i>info@argentinaacademia.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Argentina Academia de Fútbol</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Flotante -->
+    <a href="https://wa.me/541145678900" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+        
+        lightbox.option({
+            'resizeDuration': 200,
+            'wrapAround': true,
+            'albumLabel': 'Imagen %1 de %2'
+        });
+    </script>
+</body>
+</html>

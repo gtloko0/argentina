@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categorías - Academia de Fútbol</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Nuestro CSS -->
+    <link rel="stylesheet" href="css/estilo.css">
+    
+    <style>
+        .categoria-detalle {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .categoria-titulo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .categoria-titulo h3 {
+            margin: 0;
+            font-size: 1.25rem;
+        }
+        
+        .categoria-badge {
+            background: var(--secondary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .horario-item {
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed var(--gray-200);
+        }
+        
+        .horario-item:last-child {
+            border-bottom: none;
+        }
+        
+        .horario-dia {
+            width: 100px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+        
+        .horario-hora {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+        
+        .estadistica-categoria {
+            text-align: center;
+            padding: 1rem;
+            background: var(--gray-100);
+            border-radius: 8px;
+        }
+        
+        .estadistica-numero {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            line-height: 1.2;
+        }
+        
+        .estadistica-label {
+            font-size: 0.7rem;
+            color: var(--gray-600);
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/escudo.png" alt="Argentina Academia"> ARGENTINA <span>ACADEMY</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="copa-argentina.html">Copa Argentina</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="categorias.html">Categorías</a></li>
+                    <li class="nav-item"><a class="nav-link" href="envivo.html">En Vivo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="multimedia.html">Multimedia</a></li>
+                    <li class="nav-item"><a class="nav-link" href="noticias.html">Noticias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="patrocinadores.html">Patrocinadores</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Espaciado -->
+    <div style="height: 76px;"></div>
+
+    <!-- Breadcrumb -->
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Categorías</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Título -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Categorías</h2>
+                <div class="section-divider"></div>
+                <p>Divisiones formativas desde los 6 hasta los 17 años</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categorías detalladas -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <!-- Sub 6-8: Iniciación -->
+            <div class="categoria-detalle" data-aos="fade-up">
+                <div class="categoria-titulo">
+                    <img src="images/equipos/sub6.jpg" alt="Iniciación" style="width: 60px; height: 60px; border-radius: 8px; object-fit: cover;">
+                    <div>
+                        <h3>Categorías Iniciación <span class="categoria-badge">Sub 6 · Sub 7 · Sub 8</span></h3>
+                        <p style="margin: 0; font-size: 0.9rem;">Años de nacimiento: 2016 · 2017 · 2018/2019</p>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="estadistica-categoria">
+                            <div class="estadistica-numero">3</div>
+                            <div class="estadistica-label">Entrenadores</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="estadistica-categoria">
+                            <div class="estadistica-numero">45</div>
+                            <div class="estadistica-label">Jugadores</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="estadistica-categoria">
+                            <div class="estadistica-numero">2</div>
+                            <div class="estadistica-label">Entrenamientos/semana</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <h6 style="font-size: 0.9rem; margin-bottom: 0.75rem;">Horarios de entrenamiento:</h6>
+                    <div class="horario-item">
+                        <span class="horario-dia">Martes</span>
+                        <span class="horario-hora">17:00 a 18:30</span>
+                    </div>
+                    <div class="horario-item">
+                        <span class="horario-dia">Jueves</span>
+                        <span class="horario-hora">17:00 a 18:30</span>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <p style="font-size: 0.9rem; margin-bottom: 0;"><strong>Entrenador a cargo:</strong> Prof. Juan Pérez</p>
+                </div>
+            </div>
+            
+            <!-- Sub 9-12: Formación -->
+            <div class="categoria-detalle" data-aos="fade-up">
+                <div class="categoria-titulo">
+                    <img src="images/equipos/sub9.jpg" alt="Formación" style="width: 60px; height: 60px; border-radius: 8px; object-fit: cover;">
+                    <div>
+                        <h3>Categorías Formación <span class="categoria-badge">Sub 9 · Sub 10 · Sub 11 · Sub 12</span></h3>
+                        <p style="margin: 0; font-size: 0.9rem;">Años de nacimiento: 2012 · 2013 · 2014 · 2015</p>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-3">
+                        <div class="estadistica-categoria">
+                            <div class="estadistica-numero">4</div>
+                            <div class="estadistica-label">Entrenadores</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="estadistica-categoria">
+                            <div class="estadistica-numero">68</div>
+                            <div class="estadistica-label">Jugadores</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="estadistica-categoria">
+                            <div class="estadistica-numero">3</div>
+                            <div class="estadistica-label">Entrenamientos/semana</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="estadistica-categoria">
+                            <div class="estadistica-numero">2</div>
+                            <div class="estadistica-label">Torneos/año</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <h6 style="font-size: 0.9rem; margin-bottom: 0.75rem;">Horarios de entrenamiento:</h6>
+                    <div class="horario-item">
+                        <span class="horario-dia">Lunes</span>
+                        <span class="horario-hora">18:00 a 19:30</span>
+                    </div>
+                    <div class="horario-item">
+                        <span class="horario-dia">Miércoles</span>
+                        <span class="horario-hora">18:00 a 19:30</span>
+                    </div>
+                    <div class="horario-item">
+                        <span class="horario-dia">Viernes</span>
+                        <span class="horario-hora">18:00 a 19:30</span>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <p style="font-size: 0.9rem; margin-bottom: 0;"><strong>Entrenador a cargo:</strong> Prof. Martín González</p>
+                </div>
+            </div>
+            
+            <!-- Sub 13-15: Competencia -->
+            <div class="categoria-detalle" data-aos="fade-up">
+                <div class="categoria-titulo">
+                    <img src="images/equipos/sub13.jpg" alt="Competencia" style="width: 60px; height: 60px; border-radius: 8px; object-fit: cover;">
+                    <div>
+                        <h3>Categorías Competencia <span class="categoria-badge">Sub 13 · Sub 14 · Sub 15</span></h3>
+                        <p style="margin: 0; font-size: 0.9rem;">Años de nacimiento: 2009 · 2010 · 2011</p>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-3">
+                        <div class="estadistica-categoria">
+                            <div class="estadistica-numero">4</div>
+                            <div class="estadistica-label">Entrenadores</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="estadistica-categoria">
+                            <div class="estadistica-numero">52</div>
+                            <div class="estadistica-label">Jugadores</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="estadistica-categoria">
+                            <div class="estadistica-numero">4</div>
+                            <div class="estadistica-label">Entrenamientos/semana</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="estadistica-categoria">
+                            <div class="estadistica-numero">3</div>
+                            <div class="estadistica-label">Torneos/año</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <h6 style="font-size: 0.9rem; margin-bottom: 0.75rem;">Horarios de entrenamiento:</h6>
+                    <div class="horario-item">
+                        <span class="horario-dia">Lunes</span>
+                        <span class="horario-hora">19:00 a 20:30</span>
+                    </div>
+                    <div class="horario-item">
+                        <span class="horario-dia">Miércoles</span>
+                        <span class="horario-hora">19:00 a 20:30</span>
+                    </div>
+                    <div class="horario-item">
+                        <span class="horario-dia">Jueves</span>
+                        <span class="horario-hora">19:00 a 20:30</span>
+                    </div>
+                    <div class="horario-item">
+                        <span class="horario-dia">Sábado</span>
+                        <span class="horario-hora">10:00 a 12:00</span>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <p style="font-size: 0.9rem; margin-bottom: 0;"><strong>Entrenador a cargo:</strong> Prof. Carlos Rodríguez</p>
+                </div>
+            </div>
+            
+            <!-- Sub 16-17: Alto rendimiento -->
+            <div class="categoria-detalle" data-aos="fade-up">
+                <div class="categoria-titulo">
+                    <img src="images/equipos/sub16.jpg" alt="Alto rendimiento" style="width: 60px; height: 60px; border-radius: 8px; object-fit: cover;">
+                    <div>
+                        <h3>Categorías Alto Rendimiento <span class="categoria-badge">Sub 16 · Sub 17</span></h3>
+                        <p style="margin: 0; font-size: 0.9rem;">Años de nacimiento: 2007 · 2008</p>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-3">
+                        <div class="estadistica-categoria">
+                            <div class="estadistica-numero">3</div>
+                            <div class="estadistica-label">Entrenadores</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="estadistica-categoria">
+                            <div class="estadistica-numero">35</div>
+                            <div class="estadistica-label">Jugadores</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="estadistica-categoria">
+                            <div class="estadistica-numero">5</div>
+                            <div class="estadistica-label">Entrenamientos/semana</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="estadistica-categoria">
+                            <div class="estadistica-numero">4+</div>
+                            <div class="estadistica-label">Torneos/año</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <h6 style="font-size: 0.9rem; margin-bottom: 0.75rem;">Horarios de entrenamiento:</h6>
+                    <div class="horario-item">
+                        <span class="horario-dia">Lunes a Viernes</span>
+                        <span class="horario-hora">19:30 a 21:00</span>
+                    </div>
+                    <div class="horario-item">
+                        <span class="horario-dia">Sábado</span>
+                        <span class="horario-hora">09:00 a 11:00</span>
+                    </div>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <p style="font-size: 0.9rem; margin-bottom: 0;"><strong>Entrenador a cargo:</strong> Prof. Pablo Díaz</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5>ARGENTINA ACADEMY</h5>
+                    <p>Formando jugadores con la pasión y el estilo del fútbol argentino desde 2010.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <h5>ENLACES</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="categorias.html">Categorías</a></li>
+                        <li><a href="noticias.html">Noticias</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>CONTACTO</h5>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone me-2"></i>+54 11 4567-8900</li>
+                        <li><i class="fas fa-envelope me-2"></i>info@argentinaacademia.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Argentina Academia de Fútbol</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Flotante -->
+    <a href="https://wa.me/541145678900" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+    </script>
+</body>
+</html>

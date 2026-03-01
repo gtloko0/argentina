@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noticias - Academia de Fútbol</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Nuestro CSS -->
+    <link rel="stylesheet" href="css/estilo.css">
+    
+    <style>
+        .noticia-destacada {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .noticia-destacada-img {
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .noticia-destacada-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .noticia-destacada-content {
+            padding: 1.5rem;
+        }
+        
+        .noticia-destacada-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .noticia-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.8rem;
+            color: var(--gray-600);
+        }
+        
+        .noticia-meta i {
+            width: 14px;
+            color: var(--secondary);
+        }
+        
+        .noticia-card-horizontal {
+            display: flex;
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .noticia-card-horizontal:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .noticia-horizontal-img {
+            width: 120px;
+            min-width: 120px;
+            height: 100px;
+            overflow: hidden;
+        }
+        
+        .noticia-horizontal-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .noticia-horizontal-content {
+            padding: 0.75rem;
+            flex: 1;
+        }
+        
+        .noticia-horizontal-content h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+            line-height: 1.4;
+        }
+        
+        .noticia-horizontal-content .fecha {
+            font-size: 0.7rem;
+            color: var(--gray-600);
+            margin-bottom: 0.25rem;
+        }
+        
+        .noticia-horizontal-content p {
+            font-size: 0.8rem;
+            margin-bottom: 0;
+            color: var(--gray-600);
+        }
+        
+        .categoria-badge-noticia {
+            display: inline-block;
+            background: var(--gray-100);
+            color: var(--primary);
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            margin-right: 0.5rem;
+            border: 1px solid var(--gray-200);
+        }
+        
+        .pagination {
+            margin-top: 2rem;
+            justify-content: center;
+        }
+        
+        .page-item .page-link {
+            border: 1px solid var(--gray-200);
+            color: var(--primary);
+            font-size: 0.85rem;
+            padding: 0.4rem 0.8rem;
+        }
+        
+        .page-item.active .page-link {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .sidebar-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .sidebar-card h5 {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        
+        .categoria-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .categoria-list li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .categoria-list a {
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .categoria-list a:hover {
+            color: var(--secondary);
+        }
+        
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .tag {
+            background: var(--gray-100);
+            border: 1px solid var(--gray-200);
+            border-radius: 4px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.7rem;
+            color: var(--gray-600);
+            text-decoration: none;
+        }
+        
+        .tag:hover {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/escudo.png" alt="Argentina Academia"> ARGENTINA <span>ACADEMY</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="copa-argentina.html">Copa Argentina</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categorias.html">Categorías</a></li>
+                    <li class="nav-item"><a class="nav-link" href="envivo.html">En Vivo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="multimedia.html">Multimedia</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="noticias.html">Noticias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="patrocinadores.html">Patrocinadores</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Espaciado -->
+    <div style="height: 76px;"></div>
+
+    <!-- Breadcrumb -->
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Noticias</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Título -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2>Noticias</h2>
+                <div class="section-divider"></div>
+                <p>Novedades y actualidad de la academia</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido principal -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="row">
+                <!-- Columna principal -->
+                <div class="col-lg-8">
+                    <!-- Noticia destacada -->
+                    <div class="noticia-destacada" data-aos="fade-up">
+                        <div class="noticia-destacada-img">
+                            <img src="images/galeria/partido1.jpg" alt="Noticia destacada">
+                        </div>
+                        <div class="noticia-destacada-content">
+                            <span class="categoria-badge-noticia">DESTACADO</span>
+                            <span class="categoria-badge-noticia">FORMACIÓN</span>
+                            <h3>Jugador de la academia debuta en Primera División</h3>
+                            <div class="noticia-meta">
+                                <span><i class="far fa-calendar me-1"></i> 15 marzo, 2024</span>
+                                <span><i class="far fa-user me-1"></i> Prensa Argentina Academy</span>
+                            </div>
+                            <p style="font-size: 0.9rem; margin-bottom: 1rem;">Mateo Rodríguez, formado en nuestra academia desde los 8 años, debutó ayer en la Primera de Racing Club ingresando a los 75 minutos del partido ante Independiente. El joven de 17 años es el quinto jugador que llega a primera división desde nuestra institución.</p>
+                            <a href="#" class="btn btn-outline-primary btn-sm">Leer noticia completa</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Listado de noticias -->
+                    <div class="noticia-card-horizontal" data-aos="fade-up">
+                        <div class="noticia-horizontal-img">
+                            <img src="images/galeria/partido2.jpg" alt="Noticia">
+                        </div>
+                        <div class="noticia-horizontal-content">
+                            <span class="categoria-badge-noticia">TORNEO</span>
+                            <h4>Sub 15 clasifica a semifinales del torneo regional</h4>
+                            <div class="fecha">12 marzo, 2024</div>
+                            <p>El equipo dirigido por Carlos Rodríguez venció 3-0 a Sportivo Federal y avanzó a la siguiente fase.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="noticia-card-horizontal" data-aos="fade-up">
+                        <div class="noticia-horizontal-img">
+                            <img src="images/galeria/partido3.jpg" alt="Noticia">
+                        </div>
+                        <div class="noticia-horizontal-content">
+                            <span class="categoria-badge-noticia">CONVENIO</span>
+                            <h4>Nuevo acuerdo con el Villarreal CF de España</h4>
+                            <div class="fecha">10 marzo, 2024</div>
+                            <p>El convenio permitirá intercambio de metodologías de entrenamiento y visorías para nuestros jugadores.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="noticia-card-horizontal" data-aos="fade-up">
+                        <div class="noticia-horizontal-img">
+                            <img src="images/galeria/partido1.jpg" alt="Noticia">
+                        </div>
+                        <div class="noticia-horizontal-content">
+                            <span class="categoria-badge-noticia">EVENTO</span>
+                            <h4>Día de la Familia: convocatoria abierta</h4>
+                            <div class="fecha">8 marzo, 2024</div>
+                            <p>El próximo 29 de marzo celebraremos el Día de la Familia con partidos, juegos y sorpresas.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="noticia-card-horizontal" data-aos="fade-up">
+                        <div class="noticia-horizontal-img">
+                            <img src="images/galeria/partido2.jpg" alt="Noticia">
+                        </div>
+                        <div class="noticia-horizontal-content">
+                            <span class="categoria-badge-noticia">PREMIOS</span>
+                            <h4>Tres jugadores convocados a la selección juvenil</h4>
+                            <div class="fecha">5 marzo, 2024</div>
+                            <p>Lucas Martínez, Tomás Rodríguez y Facundo Pérez fueron citados para entrenar con la Sub 15.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Paginación -->
+                    <nav aria-label="Paginación">
+                        <ul class="pagination">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1">Anterior</a>
+                            </li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item"><a class="page-link" href="#">Siguiente</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <!-- Buscador -->
+                    <div class="sidebar-card" data-aos="fade-left">
+                        <h5>Buscar</h5>
+                        <div class="input-group">
+                            <input type="text" class="form-control form-control-sm" placeholder="Buscar noticias...">
+                            <button class="btn btn-primary btn-sm" type="button"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Categorías -->
+                    <div class="sidebar-card" data-aos="fade-left">
+                        <h5>Categorías</h5>
+                        <ul class="categoria-list">
+                            <li><a href="#">Torneos <span>(12)</span></a></li>
+                            <li><a href="#">Formación <span>(8)</span></a></li>
+                            <li><a href="#">Jugadores destacados <span>(6)</span></a></li>
+                            <li><a href="#">Convenios <span>(4)</span></a></li>
+                            <li><a href="#">Eventos <span>(9)</span></a></li>
+                            <li><a href="#">Comunicados <span>(5)</span></a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Noticias recientes -->
+                    <div class="sidebar-card" data-aos="fade-left">
+                        <h5>Noticias recientes</h5>
+                        <div style="margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--gray-200);">
+                            <a href="#" style="font-size: 0.85rem; font-weight: 500; color: var(--primary); text-decoration: none;">Debut en primera de Mateo Rodríguez</a>
+                            <div style="font-size: 0.7rem; color: var(--gray-600);">15 marzo, 2024</div>
+                        </div>
+                        <div style="margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--gray-200);">
+                            <a href="#" style="font-size: 0.85rem; font-weight: 500; color: var(--primary); text-decoration: none;">Sub 15 clasifica a semifinales</a>
+                            <div style="font-size: 0.7rem; color: var(--gray-600);">12 marzo, 2024</div>
+                        </div>
+                        <div style="margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--gray-200);">
+                            <a href="#" style="font-size: 0.85rem; font-weight: 500; color: var(--primary); text-decoration: none;">Convenio con Villarreal CF</a>
+                            <div style="font-size: 0.7rem; color: var(--gray-600);">10 marzo, 2024</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tags -->
+                    <div class="sidebar-card" data-aos="fade-left">
+                        <h5>Etiquetas</h5>
+                        <div class="tag-cloud">
+                            <a href="#" class="tag">torneo</a>
+                            <a href="#" class="tag">debut</a>
+                            <a href="#" class="tag">selección</a>
+                            <a href="#" class="tag">convenio</a>
+                            <a href="#" class="tag">premios</a>
+                            <a href="#" class="tag">entrenamiento</a>
+                            <a href="#" class="tag">familia</a>
+                            <a href="#" class="tag">eventos</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5>ARGENTINA ACADEMY</h5>
+                    <p>Formando jugadores con la pasión y el estilo del fútbol argentino desde 2010.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <h5>ENLACES</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="noticias.html">Noticias</a></li>
+                        <li><a href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>CONTACTO</h5>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone me-2"></i>+54 11 4567-8900</li>
+                        <li><i class="fas fa-envelope me-2"></i>info@argentinaacademia.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Argentina Academia de Fútbol</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Flotante -->
+    <a href="https://wa.me/541145678900" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+    </script>
+</body>
+</html>
